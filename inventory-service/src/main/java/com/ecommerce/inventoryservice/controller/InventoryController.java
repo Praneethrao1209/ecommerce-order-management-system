@@ -2,6 +2,7 @@ package com.ecommerce.inventoryservice.controller;
 
 import com.ecommerce.inventoryservice.dto.ReserveBody;
 import com.ecommerce.inventoryservice.dto.ReserveResponse;
+import com.ecommerce.inventoryservice.service.InventoryRetryService;
 import com.ecommerce.inventoryservice.service.InventoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -16,11 +17,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class InventoryController {
 
     @Autowired
-    private InventoryService inventoryService;
+    private InventoryRetryService inventoryRetryService;
 
     @PostMapping("/reserve")
     public ResponseEntity<ReserveResponse> reserve(@RequestBody ReserveBody reserveBody){
-        ReserveResponse reserveResponse = inventoryService.reserve(reserveBody);
+        ReserveResponse reserveResponse = inventoryRetryService.reserveWithRetry(reserveBody);
         return ResponseEntity.ok(reserveResponse);
     }
 
