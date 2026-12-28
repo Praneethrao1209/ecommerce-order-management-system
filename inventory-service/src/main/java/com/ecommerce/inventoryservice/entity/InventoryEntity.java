@@ -24,4 +24,8 @@ public class InventoryEntity {
 
     @Column(name = "reserved_quantity", nullable = false)
     private Integer reservedQuantity;
+
+    @Version
+    @Column(name = "version", nullable = false)
+    private Integer version;
 }
